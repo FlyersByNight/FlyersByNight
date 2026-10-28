@@ -29,12 +29,12 @@ The gallery always shows **exactly 4 photos**: 2 × 2 on computers and tablets, 
 
 ```html
       <figure class="gallery-item">
-        <img src="images/gallery/wedding-canvas.webp" width="800" height="600" alt="Describe what is in the photo" loading="lazy">
+        <img src="images/gallery/wedding-canvas.webp" width="800" height="600" alt="" loading="lazy">
         <figcaption>Short caption shown on the photo</figcaption>
       </figure>
 ```
 
-4. Change `src` to your file name, set `width` and `height` to the photo's real size in pixels, and write the `alt` text (what a blind visitor's screen reader will read out) and the caption.
+4. Change `src` to your file name, set `width` and `height` to the photo's real size in pixels, and write the caption. Leave `alt=""` empty: screen readers read the caption instead.
 5. Delete the old photo's file from `images/gallery/` if nothing uses it any more.
 
 Three of the four photos are currently on-brand placeholders (`flyers.webp`, `booklets.webp`, `t-shirts.webp`). Only `canvas-print.webp` is a real photo.
