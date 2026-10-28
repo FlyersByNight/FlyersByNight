@@ -33,9 +33,10 @@
   "@type": "LocalBusiness",
   "@id": "https://www.flyersbynight.co.uk/#business",
   "name": "Flyers By Night Ltd",
-  "description": "Printing company in Redditch offering flyers, booklets, canvas prints and branded merchandise.",
-  "image": "https://www.flyersbynight.co.uk/FBNLogo.png",
+  "url": "https://www.flyersbynight.co.uk/",
   "logo": "https://www.flyersbynight.co.uk/FBNLogo.png",
+  "image": "https://www.flyersbynight.co.uk/FBNLogo.png",
+  "description": "Your complete printing partner in Redditch providing flyers, booklets, canvases, and branded merchandise with reliable turnaround.",
   "telephone": "+447767179643",
   "email": "printing@flyersbynight.co.uk",
   "address": {
@@ -45,16 +46,74 @@
     "postalCode": "B97 4JX",
     "addressCountry": "GB"
   },
-  "openingHoursSpecification": {
-    "@type": "OpeningHoursSpecification",
-    "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-    "opens": "11:00",
-    "closes": "19:00"
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 52.2963,
+    "longitude": -1.9442
   },
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "11:00",
+      "closes": "19:00"
+    }
+  ],
   "areaServed": "Redditch, Worcestershire",
   "priceRange": "££",
-  "url": "https://www.flyersbynight.co.uk/",
-  "sameAs": ["https://www.facebook.com/profile.php?id=61568143884397"]
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+447767179643",
+    "contactType": "sales",
+    "availableLanguage": "en"
+  },
+  "sameAs": [
+    "https://www.facebook.com/profile.php?id=61568143884397"
+  ],
+  "hasOfferCatalog": {
+    "@type": "OfferCatalog",
+    "name": "Printing Services",
+    "itemListElement": [
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Flyer Printing",
+          "description": "A6 to A4 printing on gloss, matte, or uncoated stock."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Booklet Printing",
+          "description": "Saddle-stitched or perfect-bound booklets and catalogues."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Canvas Printing",
+          "description": "Gallery-wrapped canvas prints stretched over wooden frames."
+        }
+      },
+      {
+        "@type": "Offer",
+        "itemOffered": {
+          "@type": "Service",
+          "name": "Branded Merchandise",
+          "description": "Custom printed T-shirts, mugs, and calendars."
+        }
+      }
+    ]
+  }
 }
 </script>
 <style>
