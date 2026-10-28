@@ -47,9 +47,11 @@ Three of the four photos are currently on-brand placeholders (`flyers.webp`, `bo
 2. **Pull request.** The branch gets a pull request on GitHub into `main`.
 3. **Preview.** Cloudflare builds every branch automatically and publishes a preview at (anyone with the link can open it, but search engines are not told about it):
 
-   `https://<branch>-flyersbynight.<CF_SUBDOMAIN>.workers.dev`
+   `https://<branch>-flyersbynight.nic-999.workers.dev`
 
-   For example, branch `new-gallery-photos` is previewed at `https://new-gallery-photos-flyersbynight.<CF_SUBDOMAIN>.workers.dev`. The exact link also appears on the pull request, in the "Workers Builds: flyersbynight" check.
+   The live `main` version is also at `https://flyersbynight.nic-999.workers.dev/`.
+
+   For example, branch `new-gallery-photos` is previewed at `https://new-gallery-photos-flyersbynight.nic-999.workers.dev`. The exact link also appears on the pull request, in the "Workers Builds: flyersbynight" check.
 4. **Review.** Nic checks the preview on a phone and a computer.
 5. **Merge.** Only Nic decides when a change goes live, by pressing **Merge** on the pull request (or by telling Claude "merge"). Merging into `main` deploys it to the live Worker within a minute or two.
 
