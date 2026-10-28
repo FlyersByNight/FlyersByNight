@@ -1,7 +1,7 @@
 {
   // Cloudflare Workers config: serves this folder as a static site.
-  "name": "{{REPO_NAME}}",
-  "compatibility_date": "{{TODAY}}",
+  "name": "FlyersByNight",
+  "compatibility_date": "2026-10-28",
   "workers_dev": false,
   "preview_urls": true,
   "assets": {
