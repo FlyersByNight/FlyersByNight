@@ -1,0 +1,94 @@
+// =====================================================================
+//  FLYERS BY NIGHT — PROMOTIONS
+// =====================================================================
+//
+//  This file controls the "Current offers" section on the website.
+//  Upload it to the SAME folder as index.html on your server.
+//  Every time you save and upload a new version, the website updates
+//  on the next page load. You never need to touch index.html.
+//
+//  HOW IT WORKS
+//  ------------
+//  - Each offer has a start date and an end date.
+//  - An offer only appears on the site between those dates (inclusive),
+//    so you can add next month's offers now and they'll switch on by
+//    themselves, then disappear the day after they end.
+//  - If no offers are live today, the whole section is hidden.
+//  - Offers appear in the order they're listed below.
+//
+//  NOTES ON EDITING
+//  ----------------
+//  - Lines starting with // are comments. The website ignores them,
+//    so you can add your own notes anywhere.
+//  - Text values go inside "double quotes".
+//  - Separate offers with a comma after each closing }. A stray comma
+//    after the last offer is fine — the site tolerates it.
+//  - To use a double quote inside text, write \" (e.g. "A5 \"deluxe\"").
+//  - Dates MUST be written as YYYY-MM-DD, e.g. "2026-10-31".
+//
+//  FIELDS FOR EACH OFFER
+//  ---------------------
+//  "title"        REQUIRED. The headline, e.g. "20% off A5 flyers".
+//                 Keep it short — under about 40 characters.
+//
+//  "description"  Optional. One or two sentences explaining the offer
+//                 and any conditions. Leave it out if not needed.
+//
+//  "badge"        Optional. A tiny label above the title,
+//                 e.g. "October offer" or "Limited time".
+//
+//  "code"         Optional. A promo code customers should quote,
+//                 e.g. "AUTUMN20". Shown in a highlighted box.
+//
+//  "start"        REQUIRED. First day the offer shows (YYYY-MM-DD).
+//
+//  "end"          REQUIRED. Last day the offer shows (YYYY-MM-DD).
+//                 The offer is still visible all day on this date.
+//
+//  "buttonText"   Optional. Text for the offer's button.
+//                 Defaults to "Get a quote" if left out.
+//
+//  "buttonLink"   Optional. Where the button goes. Defaults to the
+//                 quote form (#quote). Can also be a web address
+//                 ("https://..."), a phone number ("tel:+447767179643"),
+//                 an email ("mailto:printing@flyersbynight.co.uk"),
+//                 or another section of the page ("#services").
+//
+//  TO ADD AN OFFER:    copy an existing { ... } block, paste it below,
+//                      and change the values.
+//  TO REMOVE AN OFFER: delete its whole { ... } block, or just let its
+//                      end date pass — expired offers can stay in the
+//                      file harmlessly as a record.
+//
+//  ⚠ The two offers below are EXAMPLES. Replace them with your real
+//    offers before uploading, or they will appear on the live site.
+// =====================================================================
+
+{
+  "promotions": [
+
+    // ---- Example 1: running now until the end of October ----
+    {
+      "badge": "Autumn offer",
+      "title": "20% off A5 flyer runs",
+      "description": "Any quantity, gloss or matte. Quote the code when you ask for a price.",
+      "code": "AUTUMN20",
+      "start": "2026-09-26",
+      "end": "2026-10-31",
+      "buttonText": "Get a quote",
+      "buttonLink": "#quote"
+    },
+
+    // ---- Example 2: scheduled — appears automatically on 1 November ----
+    {
+      "badge": "Christmas",
+      "title": "Free delivery on 2027 calendars",
+      "description": "Order branded desk or wall calendars by 12 December for local delivery at no extra cost.",
+      "start": "2026-11-01",
+      "end": "2026-12-12",
+      "buttonText": "Message us on WhatsApp",
+      "buttonLink": "https://wa.me/447767179643"
+    }
+
+  ]
+}

@@ -1,0 +1,80 @@
+// =====================================================================
+//  FLYERS BY NIGHT — FACT OF THE DAY
+// =====================================================================
+//
+//  This file controls the "From the history of print" section on the
+//  website. Upload it to the SAME folder as index.html on your server.
+//  Every time you save and upload a new version, the website updates
+//  on the next page load. You never need to touch index.html.
+//
+//  HOW IT WORKS
+//  ------------
+//  - One fact is shown each day. Every visitor sees the same fact on
+//    the same day, and it changes automatically at midnight.
+//  - The site works through the list in order, then starts again from
+//    the top. Adding or removing facts reshuffles which fact lands on
+//    which day — that's fine and needs no action.
+//  - Visitors can tap "Show another fact" to browse the rest.
+//  - If this file is missing or empty, the whole section is hidden.
+//
+//  NOTES ON EDITING
+//  ----------------
+//  - Lines starting with // are comments. The website ignores them,
+//    so you can add your own notes anywhere.
+//  - Text values go inside "double quotes".
+//  - Separate facts with a comma after each closing }. A stray comma
+//    after the last fact is fine — the site tolerates it.
+//  - To use a double quote inside text, write \" — for example:
+//    "Hugo wrote that \"this will kill that\"."
+//    Curly quotes (“ ”) and apostrophes (') can be typed as normal.
+//
+//  FIELDS FOR EACH FACT
+//  --------------------
+//  "year"   REQUIRED. Shown in large type at the top of the card.
+//           Keep it short: "1476", "c.1500", "1800s" or "Today" all work.
+//
+//  "text"   REQUIRED. The fact itself. One to three sentences reads
+//           best — roughly 20 to 50 words.
+//
+//  TO ADD A FACT:    copy an existing { ... } block, paste it where you
+//                    want it in the list, and change the values.
+//  TO REMOVE A FACT: delete its whole { ... } block.
+//
+//  Tip: facts about your own shop work well here too, e.g.
+//  { "year": "2026", "text": "Flyers By Night opened its doors in Redditch." }
+// =====================================================================
+
+{
+  "facts": [
+
+    // ---- The 1400s and 1500s: the birth of printing ----
+    { "year": "c.1455", "text": "Johannes Gutenberg printed his famous 42-line Bible in Mainz, in a run of roughly 180 copies. Fewer than 50 survive today." },
+    { "year": "1455",   "text": "Gutenberg's financier, Johann Fust, sued him and took over much of his workshop. The inventor of printing never got rich from it." },
+    { "year": "1476",   "text": "William Caxton set up England's first printing press in Westminster, having already printed the first book in English while in Bruges." },
+    { "year": "c.1500", "text": "Wynkyn de Worde moved Caxton's business to Fleet Street, starting the street's 500-year link with printing and newspapers." },
+    { "year": "1501",   "text": "In Venice, Aldus Manutius introduced italic type and small, portable books — the paperbacks of their day." },
+    { "year": "1517",   "text": "Thanks to the press, Martin Luther's writings spread across Germany in a matter of weeks." },
+
+    // ---- The 1600s and 1700s: printing shapes the language ----
+    { "year": "1620",   "text": "Francis Bacon named printing, gunpowder and the compass as the three inventions that had “changed the whole face and state of things throughout the world.”" },
+    { "year": "1631",   "text": "The “Wicked Bible” left the word “not” out of “Thou shalt not commit adultery.” The royal printers were fined £300 and lost their licence." },
+    { "year": "1600s",  "text": "A print shop apprentice was known as a “printer's devil” — usually a boy covered head to toe in ink." },
+    { "year": "1700s",  "text": "Capital letters were kept in the upper type case and small letters in the lower one. That's where “upper case” and “lower case” come from." },
+    { "year": "1790",   "text": "Benjamin Franklin's will began “I, Benjamin Franklin, of Philadelphia, printer” — despite his fame as a diplomat, scientist and Founding Father." },
+    { "year": "1796",   "text": "Alois Senefelder invented lithography while looking for a cheap way to print his own plays." },
+
+    // ---- The 1800s: steam and machines ----
+    { "year": "1800s",  "text": "“Cliché” and “stereotype” both began as names for printing plates cast from set type." },
+    { "year": "1814",   "text": "The Times was printed on a steam-powered press at about 1,100 sheets an hour. It was set up in secret to avoid protests from the hand pressmen." },
+    { "year": "1831",   "text": "Victor Hugo wrote in Notre-Dame de Paris that “this will kill that” — the printed book would replace the cathedral as humanity's great record." },
+    { "year": "1886",   "text": "Ottmar Mergenthaler's Linotype machine cast whole lines of type at once. Thomas Edison reportedly called it the eighth wonder of the world." },
+    { "year": "1890s",  "text": "Mark Twain lost much of his fortune backing the Paige Compositor, a typesetting machine that never worked reliably." },
+
+    // ---- The 1900s to today: modern printing ----
+    { "year": "c.1904", "text": "Ira Rubel discovered offset printing by accident, when a missed sheet let the image transfer onto the press's rubber blanket — and it printed sharper than the plate." },
+    { "year": "1938",   "text": "Chester Carlson made the first photocopy, reading “10-22-38 Astoria.” More than 20 companies turned him down before the Xerox 914 launched in 1959." },
+    { "year": "1977",   "text": "Canon's bubble-jet printing reportedly began when an engineer rested a hot soldering iron on an ink-filled syringe and ink sprayed out." },
+    { "year": "Today",  "text": "E-readers were meant to kill print, yet printed books still outsell ebooks in the UK. Digital presses now make short, personalised runs affordable for any business." }
+
+  ]
+}
