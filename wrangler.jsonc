@@ -1,12 +1,12 @@
 {
   // Cloudflare Workers config: serves this folder as a static site.
-  "name": "https://github.com/FlyersByNight/FlyersByNight",
+  // No routes or custom domains: deploys never touch DNS for flyersbynight.co.uk.
+  "name": "flyersbynight",
   "compatibility_date": "2026-10-28",
-  "workers_dev": false,
+  // workers.dev URL for testing; required for preview URLs.
+  "workers_dev": true,
   "preview_urls": true,
   "assets": {
     "directory": "."
-  },
-  // Needed for branch preview builds.
-  "previews": {}
+  }
 }
