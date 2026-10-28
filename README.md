@@ -7,7 +7,7 @@ The one-page website for **www.flyersbynight.co.uk**. It is plain HTML, CSS and 
 | File | What it is |
 | --- | --- |
 | `index.html` | The whole website: page content, styles and scripts. |
-| `images/logo.webp` | The logo used in the header and footer. |
+| `images/logo.webp` | The logo used in the header and footer (transparent background). |
 | `images/moth.webp` | The moth emblem in the hero section. |
 | `images/gallery/` | The 4 photos in the "Recent work" gallery. |
 | `facts.json` | The "From the history of print" facts. Instructions are inside the file. |
@@ -18,6 +18,21 @@ The one-page website for **www.flyersbynight.co.uk**. It is plain HTML, CSS and 
 | `flyers-by-night.html` | An older copy of the page. Nothing links to it; it can be deleted. |
 | `wrangler.jsonc` | Cloudflare settings. The Worker is called `flyersbynight`. There are deliberately **no routes or custom domains** in it, so a deploy can never change DNS for flyersbynight.co.uk. |
 | `.assetsignore` | Files Cloudflare must not publish (this README, `wrangler.jsonc` and so on). |
+
+## Colours
+
+The colours match the shop sign. They are set once, at the top of the `<style>` block in `index.html`:
+
+| Name | Colour | Used for |
+| --- | --- | --- |
+| `--sky-top` → `--sky-bottom` | `#4A1F52` → `#17071B` | The night-sky gradient behind the top section |
+| `--ink` | `#1E0A22` | Dark sections, dark buttons |
+| `--gold` | `#F4B63F` | Main buttons, highlighted words, stars |
+| `--cream` | `#FFF4DC` | Text on dark backgrounds |
+| `--paper` / `--paper-dim` | `#FFF9EE` / `#F6ECDA` | Light page backgrounds |
+| `--purple` | `#4A1F52` | Accent text and icons on light backgrounds |
+
+Gold text is only used on dark backgrounds: on the light backgrounds it is too faint to read easily.
 
 ## Adding a gallery photo
 
