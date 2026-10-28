@@ -1,6 +1,6 @@
 {
   // Cloudflare Workers config: serves this folder as a static site.
-  "name": "FlyersByNight",
+  "name": "https://github.com/FlyersByNight/FlyersByNight",
   "compatibility_date": "2026-10-28",
   "workers_dev": false,
   "preview_urls": true,
