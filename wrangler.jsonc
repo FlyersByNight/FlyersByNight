@@ -6,6 +6,9 @@
   // workers.dev URL for testing; required for preview URLs.
   "workers_dev": true,
   "preview_urls": true,
+  // Required by `wrangler preview`, which Workers Builds runs for non-production
+  // branches. Empty means previews inherit the settings above.
+  "previews": {},
   "assets": {
     "directory": "."
   }
