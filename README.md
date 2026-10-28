@@ -51,7 +51,7 @@ Three of the four photos are currently on-brand placeholders (`flyers.webp`, `bo
 
    The live `main` version is also at `https://flyersbynight.nic-999.workers.dev/`.
 
-   For example, branch `new-gallery-photos` is previewed at `https://new-gallery-photos-flyersbynight.nic-999.workers.dev`. The exact link also appears on the pull request, in the "Workers Builds: flyersbynight" check.
+   For example, branch `new-gallery-photos` is previewed at `https://new-gallery-photos-flyersbynight.nic-999.workers.dev`. The "Workers Builds: flyersbynight" check on the pull request links to the build page in Cloudflare, which shows the exact preview link.
 4. **Review.** Nic checks the preview on a phone and a computer.
 5. **Merge.** Only Nic decides when a change goes live, by pressing **Merge** on the pull request (or by telling Claude "merge"). Merging into `main` deploys it to the live Worker within a minute or two.
 
