@@ -16,7 +16,7 @@ The one-page website for **www.flyersbynight.co.uk**. It is plain HTML, CSS and 
 | `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons. |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to index. |
 | `flyers-by-night.html` | An older copy of the page. Nothing links to it; it can be deleted. |
-| `wrangler.jsonc` | Cloudflare settings. The Worker is called `flyersbynight`. There are deliberately **no routes or custom domains** in it, so a deploy can never change DNS for flyersbynight.co.uk. |
+| `wrangler.jsonc` | Cloudflare settings. The Worker is called `flyersbynight`. It has **no routes or custom domains** in it: the link between the Worker and flyersbynight.co.uk is set in the Cloudflare dashboard (see "Domain, DNS and email" below), so keep it out of this file. |
 | `.assetsignore` | Files Cloudflare must not publish (this README, `wrangler.jsonc` and so on). |
 
 ## Adding a gallery photo
@@ -55,7 +55,23 @@ Three of the four photos are currently on-brand placeholders (`flyers.webp`, `bo
 4. **Review.** Nic checks the preview on a phone and a computer.
 5. **Merge.** Only Nic decides when a change goes live, by pressing **Merge** on the pull request (or by telling Claude "merge"). Merging into `main` deploys it to the live Worker within a minute or two.
 
-Until Nic says otherwise, the live domain still points at the old IONOS site, and email runs on Microsoft 365. Do not add Worker routes or custom domains, and do not change DNS, without Nic's go-ahead.
+**Merging into `main` publishes to the live website, www.flyersbynight.co.uk.** Do not add Worker routes or custom domains to `wrangler.jsonc`, and do not change DNS, without Nic's go-ahead.
+
+## Domain, DNS and email (checked 8 December 2026)
+
+| What | Where | Detail |
+| --- | --- | --- |
+| Domain registration | IONOS (per Nic) | Renewals and nameserver changes are made in the IONOS account. Not confirmed from a public lookup. |
+| Nameservers (DNS) | Cloudflare | `bailey.ns.cloudflare.com` and `casey.ns.cloudflare.com`. All DNS records are edited in Cloudflare, not IONOS. |
+| Website | Cloudflare Worker `flyersbynight` | `flyersbynight.co.uk` and `www` both resolve to Cloudflare (proxied), and the live site serves this repo's files (for example `/facts.json`). The custom domain is attached in the Cloudflare dashboard. The old IONOS site is no longer what visitors see. |
+| Email | Microsoft 365 | MX `0 flyersbynight-co-uk.mail.protection.outlook.com`, `autodiscover` CNAME to `autodiscover.outlook.com`, SPF `v=spf1 include:spf.protection.outlook.com ~all`, and an `MS=` verification TXT record. |
+| Google | Search Console | A `google-site-verification` TXT record is in place. |
+
+Not yet set up, and worth adding in Cloudflare when convenient (they help email reach inboxes):
+- **DMARC**: no `_dmarc` record. A safe start is TXT `_dmarc` = `v=DMARC1; p=none; rua=mailto:printing@flyersbynight.co.uk`.
+- **DKIM**: no `selector1._domainkey` or `selector2._domainkey` CNAMEs. Turn DKIM on in Microsoft 365 Defender (Email authentication > DKIM), which shows the two CNAME values to add in Cloudflare.
+
+Keep the MX, autodiscover, SPF and verification records exactly as they are, or email and Google verification stop working.
 
 ## Checks before handing over a change
 
