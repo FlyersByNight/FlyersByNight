@@ -14,6 +14,7 @@ The one-page website for **www.flyersbynight.co.uk**. It is plain HTML, CSS and 
 | `promotions.json` | The "Current offers". Instructions are inside the file. The offers section is switched off (commented out) in `index.html` for now. |
 | `FBNLogo.png` | Full-size logo, used when the site is shared on social media and by Google. |
 | `favicon.ico`, `favicon-32.png`, `apple-touch-icon.png` | Browser tab and phone home-screen icons. |
+| `print-redditch/index.html` | The Google Ads landing page (flyers, business cards, banners, Christmas). Hidden from Google for now: see below. |
 | `robots.txt`, `sitemap.xml` | Tell search engines what to index. |
 | `flyers-by-night.html` | An older copy of the page. Nothing links to it; it can be deleted. |
 | `wrangler.jsonc` | Cloudflare settings. The Worker is called `flyersbynight`. There are deliberately **no routes or custom domains** in it, so a deploy can never change DNS for flyersbynight.co.uk. |
@@ -56,6 +57,16 @@ Three of the four photos are currently on-brand placeholders (`flyers.webp`, `bo
 5. **Merge.** Only Nic decides when a change goes live, by pressing **Merge** on the pull request (or by telling Claude "merge"). Merging into `main` deploys it to the live Worker within a minute or two.
 
 Until Nic says otherwise, the live domain still points at the old IONOS site, and email runs on Microsoft 365. Do not add Worker routes or custom domains, and do not change DNS, without Nic's go-ahead.
+
+## Google Ads landing page
+
+`print-redditch/index.html` is the page the Google Ads link to, at `https://www.flyersbynight.co.uk/print-redditch/`. It is a standalone page: nothing on the main site links to it, and it carries `noindex` so it stays out of Google search until Nic has checked the prices and dates. Ads can still send people to it.
+
+- The headline and the first price panel follow the ad: `?s=flyers`, `?s=business-cards`, `?s=banners`, `?s=print-shop`, `?s=christmas`, `?s=new-business`.
+- Prices come from the brochure price list (`brochure/source/prices.py` in the FBN Marketing project files) and are baked into the page. Rebuild it there with `ads/landing-page/source/build.py` when prices change, rather than editing the numbers by hand.
+- The Christmas strip shows "approve artwork by Friday 18 December" until 18 Dec, a last-minute message until 31 Dec, and hides itself from 1 Jan 2027.
+- **To make it visible:** remove the `noindex` line near the top, add the page to `sitemap.xml`, and optionally link to it from the main menu (for example "Prices").
+- **Before the ads go live:** add the Google tag and fire a conversion on the quote form's submit (marked in the script) and on clicks of `tel:` and `wa.me` links, with a cookie consent banner.
 
 ## Checks before handing over a change
 
